@@ -1,6 +1,6 @@
 # 📁 File Upload & Download
 
-> **Note:** As of Morphine vNEXT, all file upload and download logic has moved to `Morphine\\Base\\Services\\Files\\FileService`. If you previously used `Utils::secureUpload` or `Utils::secureDownload`, update your code to use `FileService::secureUpload` and `FileService::secureDownload` instead.
+> **Note:** 
 
 > **For file creation, renaming, deleting, copying, moving, and upsert, see:** [File Operations](./File-Operations.md)
 
