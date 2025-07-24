@@ -22,10 +22,10 @@ Each section below links to a separate page of the documentation wiki:
 - [Validation Rules](./11.-Validation-Rules)
 - [Pagination](./12.-Pagination)
 - [Security Practices](./13.-Security)
-- [Global Helper Functions](./14.-Common-Global-Helper-Functions)
-- [Misc Directory](./15.-Misc-Directory)
-- [Command Line Tool](./16.-CLI)
-- [FAQs](./17.-FAQs)
+- [Misc Directory](./14.-Misc-Directory)
+- [Command Line Tool](./15.-CLI)
+- [FAQs](./16.-FAQs)
+- [Framework Utils](./17.-Framework-Utils)
 
 > 📚 **For architectural insights and validation details, see** [Applied Implementation of the MORE Architecture in the Morphine Framework](./Applied-Implementation-of-the-MORE-Architecture-in-the-Morphine-Framework).
 
