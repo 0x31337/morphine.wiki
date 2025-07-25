@@ -185,6 +185,67 @@ if ($result === true) {
 
 ---
 
+## 7️⃣ File Service & File Operations Exception Codes (What to Handle in Surfaces)
+
+File upload, download, and file operations may return specific exception codes as strings. You should handle these in your surface's `exception` array to provide user-friendly error messages or redirects.
+
+### 📁 FileService::secureUpload Exception Codes
+| Code                        | Description                                                      |
+|-----------------------------|------------------------------------------------------------------|
+| `ROOT_NOT_FOUND`            | Project root directory could not be resolved                     |
+| `UPLOAD_DIR_NOT_FOUND`      | Target upload directory does not exist and could not be created   |
+| `INVALID_UPLOAD_PATH`       | Target upload path is outside the project root                   |
+| `INVALID_FILE_INPUT`        | Invalid or missing file input                                    |
+| `FILE_TOO_LARGE`            | File exceeds allowed size                                        |
+| `UPLOAD_INCOMPLETE`         | File upload was incomplete                                      |
+| `NO_FILE_UPLOADED`          | No file was uploaded                                             |
+| `NO_TMP_DIR`                | Temporary upload directory missing                               |
+| `CANT_WRITE`                | Cannot write to disk                                             |
+| `UPLOAD_EXTENSION_BLOCKED`  | PHP extension blocked the upload                                 |
+| `UPLOAD_ERROR`              | General upload error                                             |
+| `INVALID_TMP_FILE`          | Temporary file is invalid                                        |
+| `INVALID_MAX_SIZE`          | Max size parameter is invalid                                    |
+| `INVALID_FILENAME`          | Filename is invalid                                              |
+| `NO_EXTENSION`              | File has no extension                                            |
+| `DANGEROUS_DOUBLE_EXTENSION`| File has a dangerous double extension                            |
+| `EXTENSION_NOT_ALLOWED`     | File extension is not allowed                                    |
+| `CANNOT_CREATE_DATE_DIR`    | Could not create date-based subdirectory                         |
+| `INVALID_FINAL_PATH`        | Final destination path is invalid                                |
+| `MOVE_FAILED`               | Could not move uploaded file                                     |
+
+### 📁 FileService::secureDownload Exception Codes
+| Code                        | Description                                                      |
+|-----------------------------|------------------------------------------------------------------|
+| `DOWNLOAD_NOT_ALLOWED`      | Downloading is not allowed (env/config)                          |
+| `DOWNLOAD_DIR_NOT_ALLOWED`  | Directory is not in allowed list                                  |
+| `INVALID_FILENAME`          | Filename is invalid                                              |
+| `FILE_NOT_FOUND`            | File does not exist or is not readable                           |
+| `FORBIDDEN_DIRECTORY`       | Attempt to download from forbidden directory (root/Base)          |
+| `EXTENSION_NOT_ALLOWED`     | File extension is not allowed                                    |
+
+#### Notes:
+- Any of these codes can be mapped in your surface's `exception` array to a view or redirect.
+- You may also define your own codes in custom file logic.
+
+**For FileOperations error codes, see:** [File Operations](./File-Operations.md)
+
+**Example surface config:**
+```php
+'upload_file' => [
+    'accepted_methods' => ['POST'],
+    'operation' => 'Files\\FileService::secureUpload',
+    'exception' => [
+        'FILE_TOO_LARGE' => 'upload_error',
+        'EXTENSION_NOT_ALLOWED' => 'upload_error',
+        'DANGEROUS_DOUBLE_EXTENSION' => 'upload_error',
+        'INVALID_FILE_INPUT' => 'exception',
+    ],
+    'display' => 'upload',
+]
+```
+
+---
+
 ## 📚 See Also
 - [Security Practices](./13.-Security.md)
 - [Framework Utils](./17.-Framework-Utils.md)

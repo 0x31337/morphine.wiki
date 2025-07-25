@@ -69,7 +69,7 @@ $result = AuthManager::login([
 ]);
 
 if (is_array($result) && isset($result['id'])) {
-    // Login successful
+    // UserOperations successful
 } else {
     // Handle error (e.g., 'INVALID_CREDENTIALS')
 }
@@ -174,6 +174,48 @@ AuthManager::logout();
 - Never access `$_SESSION` directly for roles or authentication.
 - All user data mapping is dynamic and inline—no required user model, callbacks, or config mapping.
 - CSRF is always enforced, and session fixation protection is built-in.
+
+---
+
+## 8️⃣ Authentication Exception Codes (What to Handle in Surfaces)
+
+Authentication operations may return specific exception codes as strings. You should handle these in your surface's `exception` array to provide user-friendly error messages or redirects.
+
+### 🔑 Common Exception Codes
+
+| Code                        | Description                                                      | Applies To                |
+|-----------------------------|------------------------------------------------------------------|---------------------------|
+| `CSRF_TOKEN_INVALID`        | CSRF token missing or invalid                                    | All (core)               |
+| `PROVIDER_NOT_FOUND`        | The requested auth provider is not configured                    | All                      |
+| `MISSING_PARAMS`            | Required parameters missing (e.g., username, password, table)    | Local, OAuth             |
+| `INVALID_CREDENTIALS`       | Username or password is incorrect                               | Local (login)            |
+| `USERNAME_EXISTS`           | Username already exists (registration)                           | Local (register)         |
+| `REGISTRATION_FAILED`       | Could not create user in database                                | Local (register)         |
+| `OAUTH_CODE_MISSING`        | OAuth code parameter missing                                     | OAuth                    |
+| `OAUTH_LIBRARY_NOT_INSTALLED`| Required OAuth library is not installed                          | OAuth                    |
+| `OAUTH_USER_CREATE_FAILED`  | Could not create user from OAuth provider                        | OAuth                    |
+| `OAUTH_IDENTITY_ERROR:...`  | Identity provider error (with message)                           | OAuth                    |
+| `OAUTH_ERROR:...`           | General OAuth error (with message)                               | OAuth                    |
+| `OAUTH_REGISTER_NOT_SUPPORTED`| Registration is not supported for this provider                 | OAuth                    |
+
+#### Notes:
+- Any of these codes can be mapped in your surface's `exception` array to a view or redirect.
+- For codes with a colon (e.g., `OAUTH_ERROR:...`), you can match the prefix (e.g., `OAUTH_ERROR`) for generic handling.
+- You may also define your own codes in custom providers or user logic.
+
+**Example surface config:**
+```php
+'login' => [
+    'accepted_methods' => ['POST'],
+    'operation' => 'AuthManager::login',
+    'exception' => [
+        'INVALID_CREDENTIALS' => 'login_error',
+        'CSRF_TOKEN_INVALID' => 'exception',
+        'PROVIDER_NOT_FOUND' => 'exception',
+    ],
+    'display' => 'login',
+]
+```
 
 ---
 

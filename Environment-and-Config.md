@@ -32,11 +32,31 @@ All app-specific config is in `Application/config/`:
 - `rules.php` — Validation rules (as closures, for input validation)
 - `auth.php` — Authentication provider config (local, OAuth, session key, user table, role column, etc.)
 - `roles.php` — Role-based access control (array of closures for custom roles)
+- `files.php` — File operations security (allowed directories for create, delete, etc.)
 - Add more as needed for your app (e.g., feature toggles, service endpoints, etc.)
 
 **All config files are standard PHP returning arrays or closures.**
 - You can use any logic, closures, or structure you want in your config files.
 - **Never edit files in `/Base` for app setup or config.**
+
+---
+
+## 🛡️ File Operations Security: files.php
+
+All file operations (create, rename, delete, copy, move, upsert) are strictly limited to directories you specify in `Application/config/files.php`:
+
+```php
+return [
+    'ALLOWED_DIRS' => [
+        '/uploads',
+        '/public_files',
+    ],
+];
+```
+
+- Any attempt to access or modify files outside these directories is blocked.
+- All paths are sanitized and validated to prevent traversal, symlink, and privilege attacks.
+- See [File Operations](./File-Operations.md) for full details on industrial-grade security and best practices.
 
 ---
 
